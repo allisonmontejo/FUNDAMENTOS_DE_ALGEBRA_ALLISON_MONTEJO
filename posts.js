@@ -26,5 +26,33 @@ const publicaciones = [
     archivo: "entradas/Ecuaciones.js",
     fecha: "2026-10-29",
     resumen: "Tema y explicación de Ecuaciones de primer grado"
+  },
+  {
+    id: "quinto-tema",
+    titulo: "Matriz I",
+    archivo: "entradas/Matrices I.js",
+    fecha: "2026-12-01",
+    resumen: "Tema y explicación de Ecuaciones de primer grado"
+  },
+  {
+    id: "sexto-tema",
+    titulo: "Matriz II",
+    archivo: "entradas/Matrices II.js",
+    fecha: "2026-12-01",
+    resumen: "Tema y explicación de Ecuaciones de primer grado"
+  },
+  {
+    id: "septimo-tema",
+    titulo: "Matriz III",
+    archivo: "entradas/Matrices III.js",
+    fecha: "2026-12-01",
+    resumen: "Tema y explicación de Ecuaciones de primer grado"
+  },
+  {
+    id: "octavo-tema",
+    titulo: "Matriz IV",
+    archivo: "entradas/Matrices IV.js",
+    fecha: "2026-12-01",
+    resumen: "Tema y explicación de Ecuaciones de primer grado"
   }
 ];

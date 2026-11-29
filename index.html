@@ -9,103 +9,113 @@
 
     <style>
 
-        /* 1. VARIABLES Y TEMAS */
+        /* 1. CONFIGURACIÓN GENERAL */
+
         :root {
             /* Fondo y texto*/
-            --bg: #0d0809;
-            --ink: #150f11;
-            --text: #2a1f1c;
-            --text-soft: #5b4a44;
-
-            /* Marco (cambia con el tema) */
-            --wine: #6a2237;
-            --wine-d: #3f1222;
-            --wine-l: #93405a;
-
-            /* Lino y pergamino */
-            --linen: #a19a8f;
-            --parch: #f3ecdb;
-
-            /* Acentos */
-            --cream: #e9dfcb;
-            --gold: #b79a5b;
-            --accent: #7a2238;
-
-            /* Tipografías */
-            --f-display: 'UnifrakturCook', 'Old English Text MT', Georgia, serif;
-            --f-body: 'IM Fell English', 'Iowan Old Style', Georgia, serif;
-            --f-ui: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-
-            color-scheme: dark;
+            --fondo: #090610;
+            --rosa: #ed65b5;
+            --rosa-claro: #ffb6df;
+            --rosa-oscuro: #a83283;
+            --morado: #24102f;
+            --tarjeta: #873b78;
+            --texto: #fff0fa;
+            --borde: #f38bd0;
         }
 
-        /* Temas alternativos (se activan con data-skin <html>) */
-        :root[data-skin="moss"] {
-        --wine: #34502f;
-        --wine-d: #1b2c1a;
-        --wine-l: #5b7b50;
-        --accent: #3d5a34;
-    }
-
-    :root[data-skin="night"] {
-        --wine: #27324f;
-        --wine-d: #131a2d;
-        --wine-l: #4a5a85;
-        --accent: #2f3f6b;
-    }
-
-    /* 2. BASE */
-    
     * {
         box-sizing: border-box;
     }
 
         body {
             font-family: Arial, sans-serif;
-            max-width: 700px;
-            margin: 20px auto;
-            padding: 10px;
-            color: #222;
+            min-height: 100vh;
+            margin: 0;
+            padding: 25px 12px;
+            color: var(--texto);
+
+            background-color: var(--fondo);
+            background-image:
+            radial-gradient(white 1px, transparent 1px),
+            radial-gradient(#d58aff 1px, transparent 1px),
+            radial-gradient(#ff9cda 1px, transparent 1px);
+
+            background-size: 70px 70px, 110px 110px, 160px 160px;
+            background-position: 0 0, 35px 45px, 80px 20px;
         }
 
-        h1 {
-            color: #1a5276;
-            cursor: pointer;
-            border-bottom: 2px solid #1a5276;
-            padding-bottom: 5px;
+        /* 2. CONTENEDOR PRINCIPAL */
+        .page-shell {
+            max-width: 1050px;
+            margin: auto;
         }
 
-        .subtitulo {
-            font-size: 18px;
-            color: #2980b9;
-            margin-top: 25px;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 5px;
+        /* 3. ENCABEZADO */
+        .site-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            background: var(--morado);
+            border: 2px solid var(--rosa);
         }
 
-        p {
-            font-size: 16px;
-            background-color: #f2f2f2;
-            padding: 10px;
-            border-radius: 4px;
+        .brand-image {
+            font-size: 45px;
+            color: var(--rosa-claro);
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
+        .brand-name h1 {
+            margin: 0;
+            color: var(--rosa-claro);
         }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            cursor: pointer;
-        }
-        th {
-            background-color: #2980b9;
+
+        .brand-name p {
+            margin: 5px 0 0;
             color: white;
         }
 
+        /* 4. MENÚ DE NAVEGACIÓN */
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+            margin: 10px 0;
+            padding: 10px;
+            background: var(--rosa-oscuro);
+        }
+
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 7px 13px;
+            font-weight: bold;
+        }
+
+        .main-nav a:hover {
+            background: var(--rosa-claro);
+            color: var(--morado);
+        }
+
+        /* 5. TITULOS Y SECCIONES */
+        h1, h2, h3 {
+            color: var(--rosa-claro);
+        }
+
+        .subtitulo {
+            font-size: 19px;
+            border-bottom: 1px solid var(--rosa);
+            padding-bottom: 7px;
+            margin-top: 25px;
+        }
+
+        p {
+            color: var(--texto);
+            line-height: 1.5;
+        }
+
+        /* 6. PUBLICACIONES */
         /* Lista de entradas cargadas dinámicamente */
         #lista-entradas {
             list-style-type: none;
@@ -113,103 +123,163 @@
         }
 
         #lista-entradas li {
-            background-color: #fafafa;
-            border: 1px solid #ddd;
-            border-radius: 6px;
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
             padding: 15px;
             margin-bottom: 12px;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s;
         }
 
         #lista-entradas li:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
         }
 
         #lista-entradas a {
-            color: #1a5276;
+            color: white;
             text-decoration: none;
             font-size: 18px;
             font-weight: bold;
         }
 
         #lista-entradas a:hover {
-            color: #2980b9;
-            text-decoration: underline;
+            color: var(--rosa-claro);
         }
 
         .fecha-post {
-            display: inline-block;
+            display: block;
             font-size: 12px;
-            color: #7f8c8d;
-            margin-left: 8px;
+            color: #ffd3ed;
+            margin-top: 5px;
         }
 
         .resumen-post {
-            margin: 8px 0 0 0;
-            background-color: transparent;
-            padding: 0;
             font-size: 14px;
-            color: #555;
         }
 
-        /* Clases auxiliares para elementos interactivos */
-        ul.interactivo {
-            background-color: #fafafa;
-            padding: 15px 30px;
-            border: 1px solid #ddd;
+        /* 7. HERRAMIENTAS Y RECURSOS */
+        .herramienta {
+            display: block;
+            background: var(--tarjeta);
+            border: 1px solid var(--borde);
+            padding: 15px;
+            margin-bottom: 12px;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .herramienta span {
+            display: block;
+            margin-top: 8px;
         }
 
-        ul.interactivo li {
-            margin: 5px 0;
-            cursor: pointer;
-            padding: 4px;
-        }
-
+        /* 8. INTERACCIONES */
         .oculto {
             display: none;
         }
 
         .resaltado {
-            background-color: #d4efdf;
-            color: #196f3d;
+            background: var(--rosa-claro);
+            color: var(--morado);
         }
 
         .cambio-color {
-            color: #c0392b;
+            color: var(--rosa);
         }
 
-        /* Tarjeta de herramientas */
-.herramienta {
-    display: block;
-    background-color: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 12px;
-    color: #1a5276;
-    text-decoration: none;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
+        /* 9. ADAPTACIÓN A CELULARES */
 
-.herramienta:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-}
+        /* 10. ESTRUCTURA DE DOS COLUMNAS */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 15px;
+            margin-top: 15px;
+            align-items: start;
+        }
 
-.herramienta strong {
-    display: block;
-    font-size: 18px;
-}
+        .sidebar, .content-area {
+            min-width: 0;
+        }
 
-.herramienta span {
-    display: block;
-    margin-top: 8px;
-    font-size: 14px;
-    color: #555;
-}
+        /* 11. TARJETAS DEL PERFIL */
+        .profile-card, .content-card {
+            background: rgba(55, 19, 57, 0.96);
+            border: 2px solid var(--borde);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .profile-card h2, .content-card h2 {
+            margin-top: 0;
+            font-size: 19px;
+            border-bottom: 1px solid var(--rosa);
+            padding-bottom: 8px;
+        }
+
+        /* 12. FOTO Y PRESENTACIÓN*/
+        .profile-avatar {
+            width: 100%;
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #54205d, #d65ba8);
+            border: 2px solid var(--rosa-claro);
+            font-size: 75px;
+            margin-bottom: 12px;
+        }
+
+        .profile-description {
+            font-size: 14px;
+        }
+
+        .profile-avatar2 {
+            width: 100%;
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #54205d, #d65ba8);
+            border: 2px solid var(--rosa-claro);
+            font-size: 75px;
+            margin-bottom: 12px;
+        }
+
+        .profile-description {
+            font-size: 14px;
+        }
+
+        /* 13. ENLACES */
+        .profile-links {
+            padding-left: 20px;
+        }
+
+        .profile-links li {
+            margin: 9px 0;
+        }
+
+        .profile-links a {
+            color: var(--rosa-claro);
+            text-decoration: none;
+        }
+
+        .profile-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* 14. ADAPTACIÓN DE COLUMNAS */
+        @media (max-width: 700px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-avatar {
+                height: 150px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <div class="page-shell">
@@ -218,12 +288,12 @@
         <header class="site-header" id="inicio">
 
             <div class="brand-image">
-                <span>⁕</span>
+                <span>✦</span>
             </div>
 
             <div class="brand-name">
-                <h1>Archive of Knowledge</h1>
-                <p>A personal collection of thoughts</p>
+                <h1>BLOG MATEMÁTICO</h1>
+                <p>FUNDAMENTOS DE ÁLGEBRA</p>
             </div>
         </header>
 
@@ -232,130 +302,117 @@
 
             <a href="#inicio">Inicio</a>
             <a href="#entradas">Temas</a>
-            <a href="#recursos">Recursos</a>
-            <a href="#actualizaciones">Archivo</a>
+            <a href="graficador.html">Graficador</a>
         </nav>
 
-        <!-- CONTENIDO PRINCIPAL-->
-        <main class="main-layout">
+        <!-- ESTRUCTURA PRINCIPAL-->
+        <main class="profile-layout">
 
             <!-- COLUMNA IZQUIERDA -->
-            <aside class="sidebar"
-            id="actualizaciones">
-        
-        <section class="paper-card updates-card">
-            <h2>Update Log</h2>
-            <ul>
-                <li>
-                    <strong>15 Nov, 2026</strong>
-                    Nuevo diseño del blog.
-                </li>
-                <li>
-                    <strong>Últimas publicaciones</strong>
-                    Nuevos temas disponibles.
-                </li>
-            </ul>
+            <aside class="sidebar">
+
+                <!-- ACCESOS -->
+    <section class="profile-card">
+        <h2>MIS ENLACES</h2>
+        <ul class="profile-links">
+            <li><a href="#entradas">MIS PUBLICACIONES</a></li>
+            <li><a href="graficador.html">Graficador</a></li>
+            <li><a href="#matriz">Matriz</a></li>
+        </ul>
+    </section>
+    
+                <!-- PERFIL -->
+                <section class="profile-card">
+
+            <div class="profile-avatar">♡</div>
+            <div class="profile-avatar2">♡</div>
+
+                
             </section>
-            <section class="paper-card about-card">
-                <h2>About this archive</h2>
-                <p>Un pequeño espacio dedicado al aprendizaje y al conocimiento.</p>
-            </section>
+
+    <!-- CONCEPTOS -->
+                <section class="content-card">
+                    <h2>CONCEPTOS BÁSICOS</h2>
+                    <p onclick="alternarLista('conceptos')" style="cursor:pointer;"> ✦ Conceptos rápidos (Haz clic para mostrar u ocultar)</p>
+                    <ul id="conceptos" class="interactivo oculto">
+                        <li onclick="resaltarElemento(this)">
+                            Álgebra: Manipulación de símbolos y ecuaciones.
+                        </li>
+
+                        <li onclick="resaltarElemento(this)">Geometría: Estudio de las propiedades de figuras y espacios.</li>
+
+                        <li onclick="resaltarElemento(this)">Cálculo: Ánalisis del cambio y del movimiento</li>
+
+                        <li onclick="resaltarElemento(this)">Estadística: Ánalisis y tratamiento de datos.</li>
+                    </ul>
+                </section>
         </aside>
 
         <!-- COLUMNA DERECHA -->
-        <div class="content-column">
-            <section class="welcome-panel paper-card">
-                <h2>Welcome, traveler...</h2>
-                <p>Bienvenido a este pequeño archivo de conocimiento. Aquí encontrarás explicaciones, diferentes temas para explorar.</p>
-                <p>Tómate tu tiempo y explora libremente las publicaciones.</p>
+        <main class="content-area">
+
+            <!-- PUBLICACIONES -->
+            <section class="content-card" id="entradas">
+                <h2>MIS PUBLICACIONES ✦</h2>
+                <p>Entrada de los temas</p>
+
+                <!-- AQUI SE MOSTRARÁN LAS PUBLICACIONES -->
+                <ul id="lista-entradas"></ul>
             </section>
 
-            <!-- ENTRADAS DEL BLOG -->
-            <section class="post-panel paper-card"
-            id="entradas">
-        <h2>Recent Blog Post</h2>
-
-        <!-- JavaScript cargará las publicaciones aquí -->
-        <ul id="lista-entradas"></ul>
-    </section>
-
-    <!-- RECURSOS -->
-    <section class="resources-panel paper-card"
-    id="recursos">
-    <h2>Knowledge Library</h2>
-    <p>Aquí podrás encontrar recursos y conceptos importantes.</p>
-</section>
+                <!-- HERRAMIENTAS -->
+                <section class="content-card" id="recursos">
+                    <h2>Generador de imágenes ✦</h2>
+                    <a class="herramienta" href="graficador.html">
+                        <strong>Graficador de Matrices</strong>
+                        <span>CONVERTIR UNA MATRIZ EN UNA IMÁGEN APLICANDO OPERACIONES MATRICIALES</span>
+                    </a>
+                </section>
+            </main>
         </div>
-        </main>
-
-        <!-- PIE DE PÁGINA -->
-        <footer class="site-footer">
-            <p> Thank you for visiting</p>
-        </footer>
     </div>
 
-    <h1 id="titulo" onclick="cambiarColorTitulo()">Blog Matemático Interactivo</h1>
-
-    <h2 class="subtitulo">Entradas del Blog</h2>
-    
-    <!-- Aquí JavaScript inyectará las entradas desde posts.js -->
-    <ul id="lista-entradas"></ul>
-
-    <h2 class="subtitulo">Herramientas</h2>
-
-<a class="herramienta" href="graficador.html">
-    <strong>Graficador de Matrices</strong>
-    <span>Convierte una matriz en imagen y aplícale operaciones matriciales.</span>
-</a>
-
-    <h2 class="subtitulo">Recursos y Conceptos Básicos</h2>
-
-    <p onclick="alternarLista('conceptos')" style="cursor: pointer;">
-        Conceptos Rápidos (Haz clic para mostrar u ocultar)
-    </p>
-
-    <ul id="conceptos" class="interactivo oculto">
-        <li onclick="resaltarElemento(this)">Álgebra: Manipulación de símbolos y ecuaciones.</li>
-        <li onclick="resaltarElemento(this)">Geometría: Estudio de las propiedades de figuras y espacios.</li>
-        <li onclick="resaltarElemento(this)">Cálculo: Análisis del cambio y del movimiento.</li>
-        <li onclick="resaltarElemento(this)">Estadística: Análisis y tratamiento de datos.</li>
-    </ul>
-
-    <!-- Archivo de configuración que contiene el arreglo de entradas -->
+    <!-- ARCHIVO DE PUBLICACIONES -->
     <script src="posts.js"></script>
 
+    <!-- FUNCIONES JAVASCRIPT -->
     <script>
-        // Cargar dinámicamente las entradas definidas en posts.js
-        const contenedorLista = document.getElementById('lista-entradas');
 
-        if (typeof publicaciones !== 'undefined' && publicaciones.length > 0) {
-            publicaciones.forEach(post => {
-                const li = document.createElement('li');
-                li.innerHTML = `
-                    <a href="entrada.html?id=${post.id}">${post.titulo}</a>
-                    <span class="fecha-post">${post.fecha}</span>
-                    <p class="resumen-post">${post.resumen}</p>
-                `;
-                contenedorLista.appendChild(li);
-            });
-        } else {
-            contenedorLista.innerHTML = '<li>No hay entradas publicadas aún.</li>';
-        }
-
-        // Funciones de interacción rápida
-        function cambiarColorTitulo() {
-            var titulo = document.getElementById('titulo');
-            titulo.classList.toggle('cambio-color');
-        }
-
+        // Función para mostrar y ocultar conceptos
         function alternarLista(id) {
-            var lista = document.getElementById(id);
-            lista.classList.toggle('oculto');
-        }
+                const lista = document.getElementById(id);
+                lista.classList.toggle("oculto");
+            }
 
-        function resaltarElemento(elemento) {
-            elemento.classList.toggle('resaltado');
-        }
+        // Cargar publicaciones desde posts.js
+        document.addEventListener('DOMContentLoaded', function () {
+            const contenedorLista = document.getElementById('lista-entradas');
+            
+            if (typeof publicaciones === 'undefined') {
+                console.error('No se pudo cargar posts.js');
+                contenedorLista.innerHTML = '<li>Error al cargar las publicaciones.</li>';
+                return;
+            }
+
+        contenedorLista.innerHTML = '';
+        publicaciones.forEach(function(post) {
+            const li = document.createElement('li');
+
+            li.innerHTML = `<a href="entrada.html?id=${post.id}">
+                ${post.titulo}
+                </a>
+
+                <span class="fecha-post">
+                    ${post.fecha}
+                    </span>
+
+                    <p class="resumen-post">
+                        ${post.resumen}
+                        </p>`;
+
+                        contenedorLista.appendChild(li);
+        });
+    });
     </script>
 </body>
 </html>
