@@ -31,28 +31,28 @@ const publicaciones = [
     id: "quinto-tema",
     titulo: "Matriz I",
     archivo: "entradas/Matrices I.js",
-    fecha: "2026-12-01",
-    resumen: "Tema y explicación de Ecuaciones de primer grado"
+    fecha: "2026-12-03",
+    resumen: "Definición, tipos de matrices y operaciones fundamentales."
   },
   {
     id: "sexto-tema",
     titulo: "Matriz II",
     archivo: "entradas/Matrices II.js",
-    fecha: "2026-12-01",
-    resumen: "Tema y explicación de Ecuaciones de primer grado"
+    fecha: "2026-12-03",
+    resumen: "Determinantes de 2x2 y 3x3, regla de Sarrus y cofactores."
   },
   {
     id: "septimo-tema",
     titulo: "Matriz III",
     archivo: "entradas/Matrices III.js",
-    fecha: "2026-12-01",
-    resumen: "Tema y explicación de Ecuaciones de primer grado"
+    fecha: "2026-12-03",
+    resumen: "Matriz aumentada y métodos de Gauss y Gauss-Jordan."
   },
   {
     id: "octavo-tema",
     titulo: "Matriz IV",
     archivo: "entradas/Matrices IV.js",
-    fecha: "2026-12-01",
-    resumen: "Tema y explicación de Ecuaciones de primer grado"
+    fecha: "2026-12-03",
+    resumen: "Matriz inversa nxn, regla de Cramer y ecuaciones."
   }
 ];

@@ -1,109 +1,101 @@
 contenidoEntrada = `
+
 <style>
-    table {
-        width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            cursor: pointer;
-        }
-        th {
-            background-color: #2980b9;
-            color: white;
-        }
+    .matrices-entry { line-height: 1.65; }
+    .matrices-entry h2 { color: #d66aa6; border-bottom: 2px solid #d66aa6; padding-bottom: 8px; }
+    .matrices-entry h3 { color: #a66bc4; margin-top: 26px; }
+    .matrices-entry h4 { color: #c477a9; margin-bottom: 6px; }
+    .matrices-entry .formula { background: rgba(166,107,196,.12); border-left: 4px solid #a66bc4; padding: 12px; margin: 12px 0; overflow-x: auto; }
+    .matrices-entry .ejemplo { border: 1px solid #d7b5df; border-radius: 10px; padding: 12px; margin: 14px 0; }
+    .matrices-entry table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    .matrices-entry th, .matrices-entry td { border: 1px solid #c9b5d0; padding: 8px; text-align: center; }
+    .matrices-entry th { background: #70428c; color: white; }
+    .matrices-entry .nota { background: rgba(214,106,166,.10); padding: 10px 14px; border-radius: 8px; }
 </style>
 
-<section>
-    <h2>PRODUCTOS NOTABLES</h2>
-    <p>Los productos notables son operaciones algebraicas, donde se expresan multiplicaciones de polinomios, que no necesitan ser resueltas tradicionalmente, sino que con la ayuda de ciertas reglas se pueden encontrar los resultados de las mismas.</p>
+<section class="matrices-entry">
+<h2>MATRICES II: DETERMINANTES</h2>
+<p>El <strong>determinante</strong> es un número que se obtiene a partir de una matriz cuadrada. Se utiliza para saber si una matriz tiene inversa, resolver sistemas de ecuaciones y estudiar propiedades de las matrices.</p>
+<p>Se representa como det(A) o |A|. Solo las matrices cuadradas tienen determinante.</p>
 
-    <h3>1. Binomio al cuadrado</h3>
-    <p>REGLA: el cuadrado de una suma o resta es el cuadrado del primer término, más (o menos) el doble producto del primero por el segundo, más el cuadrado del segundo.<br>
-(a ± b)² = a² ± 2ab + b²<br>
-<br>
-Ejemplo: (3x + 5)²<br>
-Cuadrado del primero: (3x)² = 9x²<br>
-Doble producto: 2(3x)(5) = 30x<br>
-Cuadrado del segundo: 5² = 25<br>
-Resultado: 9x² + 30x + 25<br></p>
+<h3>1. Determinante de una matriz 2 × 2</h3>
+<p>Para calcular el determinante de una matriz de orden 2, se multiplica la diagonal principal y se resta el producto de la diagonal secundaria.</p>
+<div class="formula">
+A = [ [a, b], [c, d] ]<br>
+det(A) = ad − bc
+</div>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
+<p>A = [ [4, 2], [3, 5] ]</p>
+<p>Determinante = (4)(5) − (2)(3)</p>
+<p>= 20 − 6</p>
+<p><strong>det(A) = 14</strong></p>
+</div>
 
+<h3>2. Determinante de una matriz 3 × 3: regla de Sarrus</h3>
+<p>La regla de Sarrus permite calcular el determinante de una matriz 3 × 3. Se repiten las dos primeras columnas a la derecha de la matriz. Después se suman los productos de las diagonales descendentes y se restan los productos de las diagonales ascendentes.</p>
+<div class="formula">
+Para A = [ [a,b,c], [d,e,f], [g,h,i] ]:<br>
+det(A) = aei + bfg + cdh − ceg − bdi − afh
+</div>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
+<p>A = [ [1, 2, 3], [0, 4, 5], [1, 0, 6] ]</p>
+<p><strong>Diagonales descendentes:</strong></p>
+<p>(1)(4)(6) + (2)(5)(1) + (3)(0)(0) = 24 + 10 + 0 = 34</p>
+<p><strong>Diagonales ascendentes:</strong></p>
+<p>(3)(4)(1) + (2)(0)(6) + (1)(5)(0) = 12 + 0 + 0 = 12</p>
+<p>det(A) = 34 − 12</p>
+<p><strong>det(A) = 22</strong></p>
+</div>
+<p class="nota"><strong>Atención:</strong> la regla de Sarrus se utiliza únicamente para matrices 3 × 3. No se aplica directamente a matrices de orden 4 × 4 o superior.</p>
+
+<h3>3. Menores de una matriz</h3>
+<p>El menor M<sub>ij</sub> de un elemento es el determinante de la matriz que queda al eliminar la fila i y la columna j donde se encuentra ese elemento.</p>
+<div class="ejemplo">
+<p>En una matriz 3 × 3, para obtener M<sub>12</sub> se elimina la primera fila y la segunda columna. El determinante de la matriz 2 × 2 restante es el menor buscado.</p>
+</div>
+
+<h3>4. Cofactores</h3>
+<p>El cofactor de un elemento se obtiene multiplicando su menor por un signo que depende de su posición.</p>
+<div class="formula">
+C<sub>ij</sub> = (−1)<sup>i+j</sup> M<sub>ij</sub>
+</div>
+<p>Los signos de los cofactores siguen este patrón:</p>
 <table>
-    <tr><th>×</th><th>3x</th><th>5</th></tr>
-    <tr><th>3x</th><td>9x²</td><td>15x</td></tr>
-    <tr><th>5</th><td>15x</td><td>25</td></tr>
-  </table><br>
+<tr><th>+</th><th>−</th><th>+</th><th>−</th></tr>
+<tr><th>−</th><th>+</th><th>−</th><th>+</th></tr>
+<tr><th>+</th><th>−</th><th>+</th><th>−</th></tr>
+<tr><th>−</th><th>+</th><th>−</th><th>+</th></tr>
+</table>
 
-Suma: 9x² + 15x + 15x + 25 = 9x² + 30x + 25
+<h3>5. Expansión por cofactores (matrices n × n)</h3>
+<p>El determinante de una matriz cuadrada de cualquier orden puede calcularse desarrollando una fila o una columna. Se multiplica cada elemento de esa fila o columna por su cofactor y se suman los resultados.</p>
+<div class="formula">
+Expansión por la fila i:<br>
+det(A) = a<sub>i1</sub>C<sub>i1</sub> + a<sub>i2</sub>C<sub>i2</sub> + ... + a<sub>in</sub>C<sub>in</sub>
+</div>
+<p>Conviene elegir una fila o columna que tenga varios ceros, porque así se reducen los cálculos.</p>
+<div class="ejemplo">
+<strong>Ejemplo por la primera fila:</strong>
+<p>A = [ [1, 2, 0], [3, 1, 4], [2, 0, 1] ]</p>
+<p>det(A) = 1·M<sub>11</sub> − 2·M<sub>12</sub> + 0·M<sub>13</sub></p>
+<p>M<sub>11</sub> = | [ [1,4], [0,1] ] | = (1)(1) − (4)(0) = 1</p>
+<p>M<sub>12</sub> = | [ [3,4], [2,1] ] | = (3)(1) − (4)(2) = −5</p>
+<p>det(A) = 1(1) − 2(−5) + 0</p>
+<p><strong>det(A) = 11</strong></p>
+</div>
 
+<h3>6. Propiedades importantes de los determinantes</h3>
+<ul>
+<li>El determinante de una matriz identidad es 1.</li>
+<li>Si una fila o columna está formada completamente por ceros, el determinante es 0.</li>
+<li>Si dos filas o columnas son iguales, el determinante es 0.</li>
+<li>Al intercambiar dos filas, el determinante cambia de signo.</li>
+<li>Si una matriz tiene una fila o columna multiplicada por k, su determinante queda multiplicado por k.</li>
+<li>Una matriz tiene inversa si y solo si su determinante es diferente de cero.</li>
+</ul>
 
-<h3>2. Binomio al cubo</h3>
-    <p>REGLA: el cubo de un binomio es el cubo del primero, más (o menos) el triple del cuadrado del primero por el segundo, más el triple del primero por el cuadrado del segundo, más (o menos) el cubo del segundo. Si el binomio es una resta, los signos se alternan.<br>
-(a ± b)³ = a³ ± 3a²b + 3ab² ± b³<br>
-<br>
-Ejemplo: (2x − 3)³<br>
-Cubo del primero: (2x)³ = 8x³<br>
-Triple del cuadrado del primero por el segundo: −3(2x)²(3) = −3(4x²)(3) = −36x²<br>
-Triple del primero por el cuadrado del segundo: +3(2x)(3)² = 3(2x)(9) = 54x<br>
-Cubo del segundo: −(3)³ = −27<br>
-Resultado: 8x³ − 36x² + 54x − 27<br></p>
-
-<p>Paso A: (2x − 3)(2x − 3)</p>
-  <table>
-    <tr><th>×</th><th>2x</th><th>−3</th></tr>
-    <tr><th>2x</th><td>4x²</td><td>−6x</td></tr>
-    <tr><th>−3</th><td>−6x</td><td>9</td></tr>
-  </table>
-  <p>Resultado: 4x² − 12x + 9</p>
- 
-  <p>Paso B: (4x² − 12x + 9)(2x − 3)</p>
-  <table>
-    <tr><th>×</th><th>2x</th><th>−3</th></tr>
-    <tr><th>4x²</th><td>8x³</td><td>−12x²</td></tr>
-    <tr><th>−12x</th><td>−24x²</td><td>36x</td></tr>
-    <tr><th>9</th><td>18x</td><td>−27</td></tr>
-  </table><br>
-
-Suma: 8x³ + (−12x² − 24x²) + (36x + 18x) − 27 = 8x³ − 36x² + 54x − 27
-
-
-<h3>3. Binomios con un término común</h3>
-    <p>REGLA: al multiplicar dos binomios que comparten un término, se obtiene el cuadrado del término común, más la suma de los términos distintos multiplicada por el común, más el producto de los términos distintos.<br>
-(x + a)(x + b) = x² + (a + b)x + ab<br>
-<br>
-Ejemplo: (x + 7)(x − 4)<br>
-Cuadrado del común: x²<br>
-Suma de los distintos: 7 + (−4) = 3, que da +3x<br>
-Producto de los distintos: (7)(−4) = −28<br>
-Resultado: x² + 3x − 28<br></p>
-
-<table>
-    <tr><th>×</th><th>x</th><th>−4</th></tr>
-    <tr><th>x</th><td>x²</td><td>−4x</td></tr>
-    <tr><th>7</th><td>7x</td><td>−28</td></tr>
-  </table><br>
-
-Suma: x² − 4x + 7x − 28 = x² + 3x − 28
-
-
-<h3>4. Binomios conjugados</h3>
-    <p>REGLA: dos binomios son conjugados cuando tienen los mismos términos, pero uno con suma y el otro con resta. Su producto es el cuadrado del primer término menos el cuadrado del segundo, porque los términos de en medio se cancelan.<br>
-(a + b)(a − b) = a² − b²<br>
-<br>
-Ejemplo: (4x + 3y)(4x − 3y)<br>
-Cuadrado del primero: (4x)² = 16x²<br>
-Cuadrado del segundo: (3y)² = 9y²<br>
-Resultado: 16x² − 9y²<br></p>
-
-<table>
-    <tr><th>×</th><th>4x</th><th>−3y</th></tr>
-    <tr><th>4x</th><td>16x²</td><td>−12xy</td></tr>
-    <tr><th>3y</th><td>12xy</td><td>−9y²</td></tr>
-  </table><br>
-
-Suma: 16x² − 12xy + 12xy − 9y² = 16x² − 9y²
-
+<h3>Conclusión</h3>
+<p>Los determinantes permiten analizar matrices y son una herramienta fundamental para calcular inversas y resolver sistemas de ecuaciones. Para dominarlos es importante identificar el orden de la matriz y elegir el procedimiento adecuado: fórmula directa, Sarrus o expansión por cofactores.</p>
 </section>`;

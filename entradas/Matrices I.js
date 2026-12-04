@@ -1,109 +1,125 @@
 contenidoEntrada = `
+
 <style>
-    table {
-        width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            cursor: pointer;
-        }
-        th {
-            background-color: #2980b9;
-            color: white;
-        }
+    .matrices-entry { line-height: 1.65; }
+    .matrices-entry h2 { color: #d66aa6; border-bottom: 2px solid #d66aa6; padding-bottom: 8px; }
+    .matrices-entry h3 { color: #a66bc4; margin-top: 26px; }
+    .matrices-entry h4 { color: #c477a9; margin-bottom: 6px; }
+    .matrices-entry .formula { background: rgba(166,107,196,.12); border-left: 4px solid #a66bc4; padding: 12px; margin: 12px 0; overflow-x: auto; }
+    .matrices-entry .ejemplo { border: 1px solid #d7b5df; border-radius: 10px; padding: 12px; margin: 14px 0; }
+    .matrices-entry table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    .matrices-entry th, .matrices-entry td { border: 1px solid #c9b5d0; padding: 8px; text-align: center; }
+    .matrices-entry th { background: #70428c; color: white; }
+    .matrices-entry .nota { background: rgba(214,106,166,.10); padding: 10px 14px; border-radius: 8px; }
 </style>
 
-<section>
-    <h2>PRODUCTOS NOTABLES</h2>
-    <p>Los productos notables son operaciones algebraicas, donde se expresan multiplicaciones de polinomios, que no necesitan ser resueltas tradicionalmente, sino que con la ayuda de ciertas reglas se pueden encontrar los resultados de las mismas.</p>
+<section class="matrices-entry">
+<h2>MATRICES I: DEFINICIÓN Y OPERACIONES FUNDAMENTALES</h2>
+<p>Una <strong>matriz</strong> es un arreglo rectangular de números o elementos organizados en filas y columnas. Se utiliza para ordenar información y realizar cálculos en álgebra, sistemas de ecuaciones, programación, economía y otras áreas.</p>
+<p>El tamaño u <strong>orden</strong> de una matriz se expresa como m × n, donde m representa el número de filas y n el número de columnas.</p>
 
-    <h3>1. Binomio al cuadrado</h3>
-    <p>REGLA: el cuadrado de una suma o resta es el cuadrado del primer término, más (o menos) el doble producto del primero por el segundo, más el cuadrado del segundo.<br>
-(a ± b)² = a² ± 2ab + b²<br>
-<br>
-Ejemplo: (3x + 5)²<br>
-Cuadrado del primero: (3x)² = 9x²<br>
-Doble producto: 2(3x)(5) = 30x<br>
-Cuadrado del segundo: 5² = 25<br>
-Resultado: 9x² + 30x + 25<br></p>
-
+<h3>1. Elementos y notación de una matriz</h3>
+<p>Generalmente se representa con una letra mayúscula, como A, y sus elementos se identifican con una letra minúscula y dos índices: a<sub>ij</sub>. El primer índice indica la fila y el segundo la columna.</p>
+<div class="formula">
+A = [ a<sub>ij</sub> ]<sub>m×n</sub>
+</div>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
 <table>
-    <tr><th>×</th><th>3x</th><th>5</th></tr>
-    <tr><th>3x</th><td>9x²</td><td>15x</td></tr>
-    <tr><th>5</th><td>15x</td><td>25</td></tr>
-  </table><br>
+<tr><th></th><th>Columna 1</th><th>Columna 2</th></tr>
+<tr><th>Fila 1</th><td>2</td><td>5</td></tr>
+<tr><th>Fila 2</th><td>−1</td><td>3</td></tr>
+</table>
+<p>La matriz tiene orden 2 × 2. El elemento a<sub>12</sub> es 5 porque está en la fila 1, columna 2.</p>
+</div>
 
-Suma: 9x² + 15x + 15x + 25 = 9x² + 30x + 25
-
-
-<h3>2. Binomio al cubo</h3>
-    <p>REGLA: el cubo de un binomio es el cubo del primero, más (o menos) el triple del cuadrado del primero por el segundo, más el triple del primero por el cuadrado del segundo, más (o menos) el cubo del segundo. Si el binomio es una resta, los signos se alternan.<br>
-(a ± b)³ = a³ ± 3a²b + 3ab² ± b³<br>
-<br>
-Ejemplo: (2x − 3)³<br>
-Cubo del primero: (2x)³ = 8x³<br>
-Triple del cuadrado del primero por el segundo: −3(2x)²(3) = −3(4x²)(3) = −36x²<br>
-Triple del primero por el cuadrado del segundo: +3(2x)(3)² = 3(2x)(9) = 54x<br>
-Cubo del segundo: −(3)³ = −27<br>
-Resultado: 8x³ − 36x² + 54x − 27<br></p>
-
-<p>Paso A: (2x − 3)(2x − 3)</p>
-  <table>
-    <tr><th>×</th><th>2x</th><th>−3</th></tr>
-    <tr><th>2x</th><td>4x²</td><td>−6x</td></tr>
-    <tr><th>−3</th><td>−6x</td><td>9</td></tr>
-  </table>
-  <p>Resultado: 4x² − 12x + 9</p>
- 
-  <p>Paso B: (4x² − 12x + 9)(2x − 3)</p>
-  <table>
-    <tr><th>×</th><th>2x</th><th>−3</th></tr>
-    <tr><th>4x²</th><td>8x³</td><td>−12x²</td></tr>
-    <tr><th>−12x</th><td>−24x²</td><td>36x</td></tr>
-    <tr><th>9</th><td>18x</td><td>−27</td></tr>
-  </table><br>
-
-Suma: 8x³ + (−12x² − 24x²) + (36x + 18x) − 27 = 8x³ − 36x² + 54x − 27
-
-
-<h3>3. Binomios con un término común</h3>
-    <p>REGLA: al multiplicar dos binomios que comparten un término, se obtiene el cuadrado del término común, más la suma de los términos distintos multiplicada por el común, más el producto de los términos distintos.<br>
-(x + a)(x + b) = x² + (a + b)x + ab<br>
-<br>
-Ejemplo: (x + 7)(x − 4)<br>
-Cuadrado del común: x²<br>
-Suma de los distintos: 7 + (−4) = 3, que da +3x<br>
-Producto de los distintos: (7)(−4) = −28<br>
-Resultado: x² + 3x − 28<br></p>
-
+<h3>2. Tipos de matrices</h3>
 <table>
-    <tr><th>×</th><th>x</th><th>−4</th></tr>
-    <tr><th>x</th><td>x²</td><td>−4x</td></tr>
-    <tr><th>7</th><td>7x</td><td>−28</td></tr>
-  </table><br>
+<tr><th>Tipo</th><th>Definición</th></tr>
+<tr><td>Fila</td><td>Tiene una sola fila.</td></tr>
+<tr><td>Columna</td><td>Tiene una sola columna.</td></tr>
+<tr><td>Rectangular</td><td>El número de filas es diferente al de columnas.</td></tr>
+<tr><td>Cuadrada</td><td>Tiene el mismo número de filas y columnas.</td></tr>
+<tr><td>Nula o cero</td><td>Todos sus elementos son cero.</td></tr>
+<tr><td>Diagonal</td><td>Es cuadrada y los elementos fuera de la diagonal principal son cero.</td></tr>
+<tr><td>Escalar</td><td>Es diagonal y todos los elementos de su diagonal principal son iguales.</td></tr>
+<tr><td>Identidad</td><td>Es diagonal y tiene unos en la diagonal principal.</td></tr>
+<tr><td>Triangular superior</td><td>Los elementos debajo de la diagonal principal son cero.</td></tr>
+<tr><td>Triangular inferior</td><td>Los elementos encima de la diagonal principal son cero.</td></tr>
+<tr><td>Simétrica</td><td>Es cuadrada y cumple A = A<sup>T</sup>.</td></tr>
+</table>
+<div class="formula">
+Matriz identidad de orden 3: I = [ [1,0,0], [0,1,0], [0,0,1] ]
+</div>
 
-Suma: x² − 4x + 7x − 28 = x² + 3x − 28
+<h3>3. Igualdad de matrices</h3>
+<p>Dos matrices son iguales cuando tienen el mismo orden y sus elementos correspondientes son iguales.</p>
+<div class="ejemplo">
+<p>Si A = [ [x, 2], [3, y] ] y B = [ [4, 2], [3, −1] ], entonces A = B implica x = 4 y y = −1.</p>
+</div>
 
+<h3>4. Suma y resta de matrices</h3>
+<p>Para sumar o restar matrices deben tener exactamente el mismo orden. Se opera cada elemento con el que ocupa la misma posición en la otra matriz.</p>
+<div class="formula">A ± B = [ a<sub>ij</sub> ± b<sub>ij</sub> ]</div>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
+<p>A = [ [2, 1], [4, −3] ] y B = [ [5, 2], [−1, 6] ]</p>
+<p>A + B = [ [2+5, 1+2], [4+(−1), −3+6] ]</p>
+<p><strong>A + B = [ [7, 3], [3, 3] ]</strong></p>
+<p>A − B = [ [2−5, 1−2], [4−(−1), −3−6] ]</p>
+<p><strong>A − B = [ [−3, −1], [5, −9] ]</strong></p>
+</div>
 
-<h3>4. Binomios conjugados</h3>
-    <p>REGLA: dos binomios son conjugados cuando tienen los mismos términos, pero uno con suma y el otro con resta. Su producto es el cuadrado del primer término menos el cuadrado del segundo, porque los términos de en medio se cancelan.<br>
-(a + b)(a − b) = a² − b²<br>
-<br>
-Ejemplo: (4x + 3y)(4x − 3y)<br>
-Cuadrado del primero: (4x)² = 16x²<br>
-Cuadrado del segundo: (3y)² = 9y²<br>
-Resultado: 16x² − 9y²<br></p>
+<h3>5. Multiplicación por un escalar</h3>
+<p>Un escalar es un número que multiplica a todos los elementos de una matriz.</p>
+<div class="formula">kA = [ k · a<sub>ij</sub> ]</div>
+<div class="ejemplo">
+<p>Si A = [ [1, −2], [3, 4] ] y k = 3:</p>
+<p>3A = [ [3(1), 3(−2)], [3(3), 3(4)] ]</p>
+<p><strong>3A = [ [3, −6], [9, 12] ]</strong></p>
+</div>
 
-<table>
-    <tr><th>×</th><th>4x</th><th>−3y</th></tr>
-    <tr><th>4x</th><td>16x²</td><td>−12xy</td></tr>
-    <tr><th>3y</th><td>12xy</td><td>−9y²</td></tr>
-  </table><br>
+<h3>6. Multiplicación matricial</h3>
+<p>Para multiplicar A · B, el número de columnas de A debe ser igual al número de filas de B. Si A es de orden m × n y B es de orden n × p, el resultado tendrá orden m × p.</p>
+<p>Cada elemento del resultado se obtiene multiplicando una fila de la primera matriz por una columna de la segunda y sumando los productos.</p>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
+<p>A = [ [1, 2], [3, 1] ] y B = [ [2, 0], [1, 4] ]</p>
+<p>Elemento c<sub>11</sub>: (1)(2) + (2)(1) = 4</p>
+<p>Elemento c<sub>12</sub>: (1)(0) + (2)(4) = 8</p>
+<p>Elemento c<sub>21</sub>: (3)(2) + (1)(1) = 7</p>
+<p>Elemento c<sub>22</sub>: (3)(0) + (1)(4) = 4</p>
+<p><strong>AB = [ [4, 8], [7, 4] ]</strong></p>
+</div>
+<p class="nota"><strong>Importante:</strong> en general, AB no es igual a BA. Además, no se pueden multiplicar matrices si sus dimensiones internas no coinciden.</p>
 
-Suma: 16x² − 12xy + 12xy − 9y² = 16x² − 9y²
+<h3>7. Matriz transpuesta</h3>
+<p>La transpuesta de una matriz se obtiene intercambiando sus filas por columnas. Se representa como A<sup>T</sup>.</p>
+<div class="formula">(A<sup>T</sup>)<sub>ij</sub> = A<sub>ji</sub></div>
+<div class="ejemplo">
+<p>A = [ [1, 2, 3], [4, 5, 6] ]</p>
+<p>A<sup>T</sup> = [ [1, 4], [2, 5], [3, 6] ]</p>
+<p>La matriz original es 2 × 3 y su transpuesta es 3 × 2.</p>
+</div>
 
+<h3>8. Matriz inversa de orden 2 × 2</h3>
+<p>La inversa de una matriz A es otra matriz que, al multiplicarse por A, produce la matriz identidad. Se representa como A<sup>−1</sup>.</p>
+<p>Para una matriz cuadrada de orden 2, primero se calcula su determinante. La inversa existe únicamente cuando el determinante es diferente de cero.</p>
+<div class="formula">
+Si A = [ [a, b], [c, d] ], entonces:<br>
+det(A) = ad − bc<br>
+A<sup>−1</sup> = 1/(ad − bc) [ [d, −b], [−c, a] ]
+</div>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
+<p>A = [ [2, 1], [5, 3] ]</p>
+<p>1. Determinante: det(A) = (2)(3) − (1)(5) = 1.</p>
+<p>2. Intercambiamos a y d, y cambiamos los signos de b y c.</p>
+<p>3. Como el determinante es 1:</p>
+<p><strong>A<sup>−1</sup> = [ [3, −1], [−5, 2] ]</strong></p>
+</div>
+<p class="nota">Si det(A) = 0, la matriz no tiene inversa. Se conoce como matriz singular.</p>
+
+<h3>Conclusión</h3>
+<p>Las matrices permiten organizar datos y realizar operaciones de manera ordenada. Comprender sus tipos, dimensiones y operaciones básicas es necesario para estudiar determinantes y resolver sistemas de ecuaciones mediante métodos matriciales.</p>
 </section>`;

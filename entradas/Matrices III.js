@@ -1,109 +1,97 @@
 contenidoEntrada = `
+
 <style>
-    table {
-        width: 100%;
-            border-collapse: collapse;
-            margin: 15px 0;
-        }
-        th, td {
-            border: 1px solid #ccc;
-            padding: 8px;
-            text-align: left;
-            cursor: pointer;
-        }
-        th {
-            background-color: #2980b9;
-            color: white;
-        }
+    .matrices-entry { line-height: 1.65; }
+    .matrices-entry h2 { color: #d66aa6; border-bottom: 2px solid #d66aa6; padding-bottom: 8px; }
+    .matrices-entry h3 { color: #a66bc4; margin-top: 26px; }
+    .matrices-entry h4 { color: #c477a9; margin-bottom: 6px; }
+    .matrices-entry .formula { background: rgba(166,107,196,.12); border-left: 4px solid #a66bc4; padding: 12px; margin: 12px 0; overflow-x: auto; }
+    .matrices-entry .ejemplo { border: 1px solid #d7b5df; border-radius: 10px; padding: 12px; margin: 14px 0; }
+    .matrices-entry table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    .matrices-entry th, .matrices-entry td { border: 1px solid #c9b5d0; padding: 8px; text-align: center; }
+    .matrices-entry th { background: #70428c; color: white; }
+    .matrices-entry .nota { background: rgba(214,106,166,.10); padding: 10px 14px; border-radius: 8px; }
 </style>
 
-<section>
-    <h2>PRODUCTOS NOTABLES</h2>
-    <p>Los productos notables son operaciones algebraicas, donde se expresan multiplicaciones de polinomios, que no necesitan ser resueltas tradicionalmente, sino que con la ayuda de ciertas reglas se pueden encontrar los resultados de las mismas.</p>
+<section class="matrices-entry">
+<h2>MATRICES III: SISTEMAS DE ECUACIONES LINEALES</h2>
+<p>Un <strong>sistema de ecuaciones lineales</strong> es un conjunto de dos o más ecuaciones que comparten variables. Resolverlo significa encontrar los valores de las incógnitas que cumplen todas las ecuaciones al mismo tiempo.</p>
+<p>Las matrices permiten representar estos sistemas y resolverlos mediante operaciones elementales sobre filas.</p>
 
-    <h3>1. Binomio al cuadrado</h3>
-    <p>REGLA: el cuadrado de una suma o resta es el cuadrado del primer término, más (o menos) el doble producto del primero por el segundo, más el cuadrado del segundo.<br>
-(a ± b)² = a² ± 2ab + b²<br>
-<br>
-Ejemplo: (3x + 5)²<br>
-Cuadrado del primero: (3x)² = 9x²<br>
-Doble producto: 2(3x)(5) = 30x<br>
-Cuadrado del segundo: 5² = 25<br>
-Resultado: 9x² + 30x + 25<br></p>
+<h3>1. Representación matricial de un sistema</h3>
+<p>Un sistema puede escribirse como AX = B, donde A contiene los coeficientes, X representa las incógnitas y B contiene los términos independientes.</p>
+<div class="formula">
+a<sub>11</sub>x + a<sub>12</sub>y = b<sub>1</sub><br>
+a<sub>21</sub>x + a<sub>22</sub>y = b<sub>2</sub>
+</div>
 
+<h3>2. Matriz aumentada o expandida</h3>
+<p>La matriz aumentada reúne los coeficientes de las incógnitas y los términos independientes. Se utiliza una línea vertical para separar ambas partes.</p>
+<div class="ejemplo">
+<strong>Ejemplo:</strong>
+<p>Sistema:</p>
+<p>x + y = 5</p>
+<p>2x − y = 1</p>
+<p>Su matriz aumentada es:</p>
+<div class="formula">
+[ 1   1 | 5 ]<br>
+[ 2  −1 | 1 ]
+</div>
+</div>
+
+<h3>3. Operaciones elementales por filas</h3>
+<p>Los métodos de Gauss y Gauss-Jordan utilizan tres operaciones que no cambian el conjunto de soluciones del sistema:</p>
+<ol>
+<li><strong>Intercambio:</strong> cambiar de posición dos filas (F<sub>i</sub> ↔ F<sub>j</sub>).</li>
+<li><strong>Multiplicación:</strong> multiplicar una fila por un número diferente de cero (F<sub>i</sub> → kF<sub>i</sub>).</li>
+<li><strong>Reemplazo:</strong> sumar a una fila un múltiplo de otra (F<sub>i</sub> → F<sub>i</sub> + kF<sub>j</sub>).</li>
+</ol>
+
+<h3>4. Método de eliminación de Gauss</h3>
+<p>El método de Gauss transforma la matriz aumentada en una forma escalonada. Su objetivo es obtener ceros debajo de los pivotes para después resolver las incógnitas mediante sustitución regresiva.</p>
+<div class="ejemplo">
+<strong>Ejemplo paso a paso:</strong>
+<p>Sistema: x + y = 5; 2x − y = 1.</p>
+<p><strong>Paso 1.</strong> Escribimos la matriz aumentada:</p>
+<div class="formula">[ 1   1 | 5 ]<br>[ 2  −1 | 1 ]</div>
+<p><strong>Paso 2.</strong> Hacemos F<sub>2</sub> → F<sub>2</sub> − 2F<sub>1</sub>:</p>
+<div class="formula">[ 1   1 | 5 ]<br>[ 0  −3 | −9 ]</div>
+<p><strong>Paso 3.</strong> La segunda fila representa −3y = −9, por lo tanto y = 3.</p>
+<p><strong>Paso 4.</strong> Sustituimos en la primera ecuación: x + 3 = 5, entonces x = 2.</p>
+<p><strong>Solución: x = 2, y = 3.</strong></p>
+</div>
+
+<h3>5. Método de Gauss-Jordan</h3>
+<p>Gauss-Jordan continúa el proceso de eliminación hasta obtener una matriz escalonada reducida. Esto significa que cada pivote es 1 y que en su columna los demás elementos son cero. Así se leen directamente las soluciones.</p>
+<div class="ejemplo">
+<strong>Ejemplo con el mismo sistema:</strong>
+<p>Partimos de la matriz aumentada:</p>
+<div class="formula">[ 1   1 | 5 ]<br>[ 2  −1 | 1 ]</div>
+<p><strong>Paso 1.</strong> F<sub>2</sub> → F<sub>2</sub> − 2F<sub>1</sub>:</p>
+<div class="formula">[ 1   1 | 5 ]<br>[ 0  −3 | −9 ]</div>
+<p><strong>Paso 2.</strong> F<sub>2</sub> → (−1/3)F<sub>2</sub>:</p>
+<div class="formula">[ 1   1 | 5 ]<br>[ 0   1 | 3 ]</div>
+<p><strong>Paso 3.</strong> F<sub>1</sub> → F<sub>1</sub> − F<sub>2</sub>:</p>
+<div class="formula">[ 1   0 | 2 ]<br>[ 0   1 | 3 ]</div>
+<p>La matriz muestra directamente que <strong>x = 2 y y = 3.</strong></p>
+</div>
+
+<h3>6. Diferencias entre Gauss y Gauss-Jordan</h3>
 <table>
-    <tr><th>×</th><th>3x</th><th>5</th></tr>
-    <tr><th>3x</th><td>9x²</td><td>15x</td></tr>
-    <tr><th>5</th><td>15x</td><td>25</td></tr>
-  </table><br>
+<tr><th>Método de Gauss</th><th>Método de Gauss-Jordan</th></tr>
+<tr><td>Llega a una forma escalonada.</td><td>Llega a una forma escalonada reducida.</td></tr>
+<tr><td>Elimina los elementos debajo de los pivotes.</td><td>Elimina los elementos debajo y encima de los pivotes.</td></tr>
+<tr><td>Generalmente requiere sustitución regresiva.</td><td>Permite leer las soluciones directamente.</td></tr>
+</table>
 
-Suma: 9x² + 15x + 15x + 25 = 9x² + 30x + 25
+<h3>7. Tipos de solución de un sistema</h3>
+<ul>
+<li><strong>Solución única:</strong> existe un solo conjunto de valores que satisface todas las ecuaciones.</li>
+<li><strong>Infinitas soluciones:</strong> las ecuaciones representan condiciones compatibles que dejan variables libres.</li>
+<li><strong>Sin solución:</strong> aparece una contradicción, por ejemplo 0 = 5.</li>
+</ul>
+<p class="nota">Durante la eliminación, una fila como [0  0 | 5] indica que el sistema es incompatible. Una fila [0  0 | 0] no genera contradicción y puede indicar una variable libre.</p>
 
-
-<h3>2. Binomio al cubo</h3>
-    <p>REGLA: el cubo de un binomio es el cubo del primero, más (o menos) el triple del cuadrado del primero por el segundo, más el triple del primero por el cuadrado del segundo, más (o menos) el cubo del segundo. Si el binomio es una resta, los signos se alternan.<br>
-(a ± b)³ = a³ ± 3a²b + 3ab² ± b³<br>
-<br>
-Ejemplo: (2x − 3)³<br>
-Cubo del primero: (2x)³ = 8x³<br>
-Triple del cuadrado del primero por el segundo: −3(2x)²(3) = −3(4x²)(3) = −36x²<br>
-Triple del primero por el cuadrado del segundo: +3(2x)(3)² = 3(2x)(9) = 54x<br>
-Cubo del segundo: −(3)³ = −27<br>
-Resultado: 8x³ − 36x² + 54x − 27<br></p>
-
-<p>Paso A: (2x − 3)(2x − 3)</p>
-  <table>
-    <tr><th>×</th><th>2x</th><th>−3</th></tr>
-    <tr><th>2x</th><td>4x²</td><td>−6x</td></tr>
-    <tr><th>−3</th><td>−6x</td><td>9</td></tr>
-  </table>
-  <p>Resultado: 4x² − 12x + 9</p>
- 
-  <p>Paso B: (4x² − 12x + 9)(2x − 3)</p>
-  <table>
-    <tr><th>×</th><th>2x</th><th>−3</th></tr>
-    <tr><th>4x²</th><td>8x³</td><td>−12x²</td></tr>
-    <tr><th>−12x</th><td>−24x²</td><td>36x</td></tr>
-    <tr><th>9</th><td>18x</td><td>−27</td></tr>
-  </table><br>
-
-Suma: 8x³ + (−12x² − 24x²) + (36x + 18x) − 27 = 8x³ − 36x² + 54x − 27
-
-
-<h3>3. Binomios con un término común</h3>
-    <p>REGLA: al multiplicar dos binomios que comparten un término, se obtiene el cuadrado del término común, más la suma de los términos distintos multiplicada por el común, más el producto de los términos distintos.<br>
-(x + a)(x + b) = x² + (a + b)x + ab<br>
-<br>
-Ejemplo: (x + 7)(x − 4)<br>
-Cuadrado del común: x²<br>
-Suma de los distintos: 7 + (−4) = 3, que da +3x<br>
-Producto de los distintos: (7)(−4) = −28<br>
-Resultado: x² + 3x − 28<br></p>
-
-<table>
-    <tr><th>×</th><th>x</th><th>−4</th></tr>
-    <tr><th>x</th><td>x²</td><td>−4x</td></tr>
-    <tr><th>7</th><td>7x</td><td>−28</td></tr>
-  </table><br>
-
-Suma: x² − 4x + 7x − 28 = x² + 3x − 28
-
-
-<h3>4. Binomios conjugados</h3>
-    <p>REGLA: dos binomios son conjugados cuando tienen los mismos términos, pero uno con suma y el otro con resta. Su producto es el cuadrado del primer término menos el cuadrado del segundo, porque los términos de en medio se cancelan.<br>
-(a + b)(a − b) = a² − b²<br>
-<br>
-Ejemplo: (4x + 3y)(4x − 3y)<br>
-Cuadrado del primero: (4x)² = 16x²<br>
-Cuadrado del segundo: (3y)² = 9y²<br>
-Resultado: 16x² − 9y²<br></p>
-
-<table>
-    <tr><th>×</th><th>4x</th><th>−3y</th></tr>
-    <tr><th>4x</th><td>16x²</td><td>−12xy</td></tr>
-    <tr><th>3y</th><td>12xy</td><td>−9y²</td></tr>
-  </table><br>
-
-Suma: 16x² − 12xy + 12xy − 9y² = 16x² − 9y²
-
+<h3>Conclusión</h3>
+<p>La matriz aumentada facilita la organización de un sistema lineal. Gauss y Gauss-Jordan utilizan operaciones elementales para simplificarlo; la diferencia principal es hasta dónde se realiza la eliminación antes de obtener las soluciones.</p>
 </section>`;
